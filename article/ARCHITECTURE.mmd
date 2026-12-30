@@ -1,0 +1,16 @@
+flowchart LR
+    A[Task + model bytes] --> B[Canonical request and model digests]
+    B --> C1[Worker 1]
+    B --> C2[Worker 2]
+    B --> C3[Worker 3]
+    C1 --> D[Commit: provider + request + model + epoch + nonce + output digest]
+    C2 --> D
+    C3 --> D
+    D --> E[Private reveal + constant-time verification]
+    E --> F[Exact output-digest groups]
+    F --> G{2-of-3 quorum and score range}
+    G -- no --> H[Reject]
+    G -- yes --> I[Redacted receipt + median score]
+    I --> J[Merkle root + proofs + leaf count]
+    J --> K[Arweave-compatible manifest]
+    K --> L[Loopback testnet or authorized gateway]

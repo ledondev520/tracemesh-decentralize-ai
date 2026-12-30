@@ -1,0 +1,19 @@
+{
+  "schema": "tracemesh.worker-request.v2",
+  "task": {
+    "prompt_digest": "fixture-only",
+    "seed": 7
+  },
+  "model_digest": "fixture-only",
+  "request_digest": "fixture-only",
+  "required_outputs": [
+    "request_digest",
+    "model_digest",
+    "output_digest",
+    "score",
+    "provider_id",
+    "epoch",
+    "nonce",
+    "commitment"
+  ]
+}

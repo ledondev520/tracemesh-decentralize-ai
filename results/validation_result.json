@@ -1,0 +1,136 @@
+{
+  "schema": "tracemesh.validation.v2",
+  "measured_at": "2026-12-30",
+  "offline": true,
+  "external_submission": false,
+  "network_actions": [
+    "loopback-only local testnet POST/GET"
+  ],
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s tests -q -b",
+    "exit_code": 0,
+    "tests_run": 18,
+    "result": "PASS"
+  },
+  "compile": {
+    "command": "python3 -m compileall -q trace_mesh tests benchmarks scripts",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "benchmark": {
+    "benchmark": "TraceMesh v2 commit-reveal and quorum verification",
+    "schema": "tracemesh.benchmark.v2",
+    "python": "3.12.16",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "requests_per_case": 1000,
+    "protocol": {
+      "providers": 3,
+      "quorum": 2,
+      "score_tolerance": 1e-09,
+      "commitment": "request_digest + model_digest + epoch + nonce + output_digest"
+    },
+    "rows": [
+      {
+        "case": "honest_3_of_3",
+        "requests": 1000,
+        "corrupt_providers": 0,
+        "quorum": 2,
+        "accepted": 1000,
+        "unavailable": 0,
+        "false_accept": 0,
+        "false_accept_rate": 0.0,
+        "availability": 1.0,
+        "median_ms": 0.02425,
+        "p95_ms": 0.025083,
+        "throughput_per_second": 40908.683309846296
+      },
+      {
+        "case": "one_byzantine_2_of_3",
+        "requests": 1000,
+        "corrupt_providers": 1,
+        "quorum": 2,
+        "accepted": 1000,
+        "unavailable": 0,
+        "false_accept": 0,
+        "false_accept_rate": 0.0,
+        "availability": 1.0,
+        "median_ms": 0.024708,
+        "p95_ms": 0.025208,
+        "throughput_per_second": 40431.10555785384
+      },
+      {
+        "case": "two_colluding_byzantine_2_of_3",
+        "requests": 1000,
+        "corrupt_providers": 2,
+        "quorum": 2,
+        "accepted": 1000,
+        "unavailable": 0,
+        "false_accept": 1000,
+        "false_accept_rate": 1.0,
+        "availability": 1.0,
+        "median_ms": 0.024167,
+        "p95_ms": 0.024917,
+        "throughput_per_second": 40991.92590233887
+      }
+    ],
+    "end_to_end": {
+      "iterations": 100,
+      "valid": 100,
+      "median_ms": 0.076625,
+      "p95_ms": 0.079625,
+      "path": "build_receipt + verify_receipt + all Merkle proofs"
+    },
+    "timing_scope": "Each scenario includes observation construction, SHA-256 commitments, reveal verification, exact-digest grouping, quorum calculation, and score aggregation. The end_to_end sample also builds a redacted receipt and verifies every Merkle proof.",
+    "limitations": [
+      "The two-colluding-provider case demonstrates that quorum cannot defeat collusion without an independent trust or stake layer.",
+      "All timings are local Python measurements and exclude GPU inference, network transfer, provider scheduling, and Arweave settlement."
+    ]
+  },
+  "offline_verifier": {
+    "command": "python3 scripts/verify_receipt.py examples/receipt.json",
+    "exit_code": 0,
+    "result": {
+      "checked_observations": 3,
+      "consistent": true,
+      "errors": [],
+      "observations_leaf_count": 3,
+      "observations_root": "0b716f802d6d161fd3c2edb1afc3f5578a9339f2634b1134ff4d52a0c999a9ae",
+      "quorum_accepted": true,
+      "receipt_digest": "2bef5778748c8544cd3a4a403e0c981ff612d9a3d674979aa7d2362e0cdece78",
+      "request_id": "demo-001",
+      "valid": true
+    }
+  },
+  "local_testnet": {
+    "command": "python3 -m trace_mesh --testnet",
+    "exit_code": 0,
+    "manifest_round_trip": "PASS",
+    "receipt_valid": true
+  },
+  "privacy_scan": {
+    "command": "python3 scripts/privacy_scan.py .",
+    "exit_code": 0,
+    "result": "PASS"
+  },
+  "external_link_check": {
+    "command": "python3 scripts/check_links.py .",
+    "exit_code": 0,
+    "links_checked": 12,
+    "result": "PASS",
+    "protected_http_403": 2
+  },
+  "static_demo": {
+    "command": "node scripts/validate_static_demo.js",
+    "exit_code": 0,
+    "result": "PASS",
+    "webcrypto": "PASS",
+    "tamper_negative": "PASS",
+    "external_resources": 0
+  },
+  "english_purity": {
+    "chinese_codepoint_hits": 0,
+    "template_marker_hits": 0,
+    "result": "PASS"
+  },
+  "public_deployment": false
+}

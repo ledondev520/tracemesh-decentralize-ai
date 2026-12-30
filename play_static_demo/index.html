@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceMesh v2 offline verifier</title>
+<style>
+:root { color-scheme: dark; --bg:#0b1220; --panel:#111c31; --line:#2b3a58; --text:#ecf3ff; --muted:#a9b8d4; --cyan:#58d5ff; --green:#61e294; --red:#f27878; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+main { max-width:1120px; margin:0 auto; padding:32px 20px 64px; }
+h1 { margin:0 0 8px; font-size:clamp(28px,5vw,46px); }
+h2 { margin:0 0 12px; font-size:24px; }
+p { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 14px 30px #0003; }
+.badge { display:inline-block; border:1px solid var(--cyan); border-radius:999px; color:var(--cyan); padding:2px 10px; font-size:13px; }
+button { border:0; border-radius:10px; padding:11px 16px; background:var(--cyan); color:#07111f; font-weight:700; cursor:pointer; }
+button.secondary { background:#263858; color:var(--text); }
+button:hover { filter:brightness(1.1); }
+label { display:block; color:var(--muted); font-size:13px; margin-top:10px; }
+input { width:100%; margin-top:4px; border:1px solid var(--line); border-radius:8px; background:#0c1527; color:var(--text); padding:10px; font:13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+code, pre { font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; }
+pre { background:#09101d; border:1px solid var(--line); padding:14px; border-radius:10px; white-space:pre-wrap; overflow:auto; }
+.status { margin-top:14px; padding:12px; border-radius:10px; border:1px solid var(--line); color:var(--muted); }
+.status.ok { border-color:var(--green); color:var(--green); }
+.status.bad { border-color:var(--red); color:var(--red); }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th,td { text-align:left; padding:9px 7px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; }
+.small { font-size:13px; }
+footer { margin-top:28px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">zero backend · zero external resources</span>
+  <h1>TraceMesh v2 offline verifier</h1>
+  <p>Browser-side WebCrypto checks a redacted 2-of-3 receipt. The page never contains a prompt or raw model output. All hashes are recomputed locally with SHA-256.</p>
+  <section class="grid">
+    <article class="card">
+      <h2>Receipt verification</h2>
+      <p class="small">The example below contains request and model bindings, digest-level reveal evidence, three Merkle proofs, and a leaf count.</p>
+      <button id="verifyReceipt">Verify example receipt</button>
+      <button class="secondary" id="tamperReceipt">Run tamper-negative check</button>
+      <div id="receiptStatus" class="status">Waiting for a local check.</div>
+      <pre id="receiptSummary"></pre>
+    </article>
+    <article class="card">
+      <h2>Commitment calculator</h2>
+      <p class="small">Enter the public fields a worker commits to. The browser calculates the same canonical commitment used by TraceMesh v2.</p>
+      <label>provider_id<input id="provider" value="worker-0"></label>
+      <label>request_digest<input id="requestDigest"></label>
+      <label>model_digest<input id="modelDigest"></label>
+      <label>epoch<input id="epoch" value="7" inputmode="numeric"></label>
+      <label>nonce<input id="nonce" value="nonce-0"></label>
+      <label>output_digest<input id="outputDigest"></label>
+      <button id="computeCommitment" style="margin-top:14px">Compute commitment</button>
+      <div id="commitStatus" class="status">Waiting for a local hash.</div>
+    </article>
+  </section>
+  <section class="card" style="margin-top:18px">
+    <h2>Measured 1,000-request experiment</h2>
+    <p class="small">These values are embedded from the release bundle. Timing covers commitment creation, reveal verification, grouping, quorum, and score aggregation.</p>
+    <table><thead><tr><th>Scenario</th><th>Accepted</th><th>Availability</th><th>False accepts</th><th>Median</th></tr></thead><tbody id="benchmarkRows"></tbody></table>
+    <pre id="e2eSummary"></pre>
+  </section>
+  <footer>TraceMesh v2 is a dependency-free reference implementation. A quorum records agreement, while the two-colluder case remains an explicit trust boundary.</footer>
+</main>
+<script src="./app.js"></script>
+</body>
+</html>

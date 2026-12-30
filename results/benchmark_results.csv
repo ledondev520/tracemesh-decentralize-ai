@@ -1,0 +1,4 @@
+case,requests,corrupt_providers,quorum,accepted,unavailable,false_accept,false_accept_rate,availability,median_ms,p95_ms,throughput_per_second
+honest_3_of_3,1000,0,2,1000,0,0,0.0,1.0,0.02425,0.025083,40908.683309846296
+one_byzantine_2_of_3,1000,1,2,1000,0,0,0.0,1.0,0.024708,0.025208,40431.10555785384
+two_colluding_byzantine_2_of_3,1000,2,2,1000,0,1000,1.0,1.0,0.024167,0.024917,40991.92590233887

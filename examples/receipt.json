@@ -1,0 +1,103 @@
+{
+  "input_digest": "72dec177a6a80d5e8b00a28c69cfc6f7df3ce5deb07409d85e9345ab397e14a9",
+  "merkle_proofs": [
+    {
+      "leaf_digest": "ff2bd4bf21df4f05e40e6ea4b22cdc03eb407e76447e38d5f5fb96a24a4269a6",
+      "proof": [
+        {
+          "sibling": "8a45511ed57dff8d5d872fe9aae87375a368ce1d461fd93ef724e0cf3d843cd1",
+          "side": "right"
+        },
+        {
+          "sibling": "3c3dc3ae65a3ce1e65749b77aad0eb04fbf3aee7328ceff3600c05d8f8a485c1",
+          "side": "right"
+        }
+      ],
+      "provider_id": "worker-0"
+    },
+    {
+      "leaf_digest": "fcfd1859108e8493f6ffe7f2de3e215de599e2f20345c17966d638106763ae8b",
+      "proof": [
+        {
+          "sibling": "c2c1d61d649b9d5197df4a6ab235d5d8108def0577859b61324925db115f02b1",
+          "side": "left"
+        },
+        {
+          "sibling": "3c3dc3ae65a3ce1e65749b77aad0eb04fbf3aee7328ceff3600c05d8f8a485c1",
+          "side": "right"
+        }
+      ],
+      "provider_id": "worker-1"
+    },
+    {
+      "leaf_digest": "f35548f0af4885fcc7a781c06259832e4c500823177d03f3b8cf85493a4394ec",
+      "proof": [
+        {
+          "sibling": "7e32f085378d3ea3d0d67f92da000a5b52948193eefa28512839a929db9cd36e",
+          "side": "right"
+        },
+        {
+          "sibling": "a24b0439e3bb7187c92eb16c9fc9d06a5b059d6dc8994f522452e55b5c9ff7a0",
+          "side": "left"
+        }
+      ],
+      "provider_id": "worker-2"
+    }
+  ],
+  "model_digest": "8aeb6865f77ea15d23186023aeb6803b0b2d145967891a0dcd1767ffec15e2cb",
+  "observation_digests": [
+    "ff2bd4bf21df4f05e40e6ea4b22cdc03eb407e76447e38d5f5fb96a24a4269a6",
+    "fcfd1859108e8493f6ffe7f2de3e215de599e2f20345c17966d638106763ae8b",
+    "f35548f0af4885fcc7a781c06259832e4c500823177d03f3b8cf85493a4394ec"
+  ],
+  "observations": [
+    {
+      "commitment": "2e1373a38fac4b81a940333d368456c601109f97b2e7a5bb51816e41c06ec493",
+      "epoch": 7,
+      "model_digest": "8aeb6865f77ea15d23186023aeb6803b0b2d145967891a0dcd1767ffec15e2cb",
+      "nonce": "nonce-0",
+      "output_digest": "070c160a6299c5438070b1aa737b14fc2992ed49579c14264884886a5876f971",
+      "provider_id": "worker-0",
+      "request_digest": "72dec177a6a80d5e8b00a28c69cfc6f7df3ce5deb07409d85e9345ab397e14a9",
+      "request_id": "demo-001",
+      "score": 0.91
+    },
+    {
+      "commitment": "43947c1e8d7c5d0036cbd50356c2a4aaf2a234c1128e2e1acd20a7b8aeca5453",
+      "epoch": 7,
+      "model_digest": "8aeb6865f77ea15d23186023aeb6803b0b2d145967891a0dcd1767ffec15e2cb",
+      "nonce": "nonce-1",
+      "output_digest": "070c160a6299c5438070b1aa737b14fc2992ed49579c14264884886a5876f971",
+      "provider_id": "worker-1",
+      "request_digest": "72dec177a6a80d5e8b00a28c69cfc6f7df3ce5deb07409d85e9345ab397e14a9",
+      "request_id": "demo-001",
+      "score": 0.91
+    },
+    {
+      "commitment": "05ce2e62994932c9c72a7005dd5988a635a9be494cb22574c7fad4aba0711897",
+      "epoch": 7,
+      "model_digest": "8aeb6865f77ea15d23186023aeb6803b0b2d145967891a0dcd1767ffec15e2cb",
+      "nonce": "nonce-2",
+      "output_digest": "070c160a6299c5438070b1aa737b14fc2992ed49579c14264884886a5876f971",
+      "provider_id": "worker-2",
+      "request_digest": "72dec177a6a80d5e8b00a28c69cfc6f7df3ce5deb07409d85e9345ab397e14a9",
+      "request_id": "demo-001",
+      "score": 0.91
+    }
+  ],
+  "observations_leaf_count": 3,
+  "observations_root": "0b716f802d6d161fd3c2edb1afc3f5578a9339f2634b1134ff4d52a0c999a9ae",
+  "output_digest": "070c160a6299c5438070b1aa737b14fc2992ed49579c14264884886a5876f971",
+  "providers": [
+    "worker-0",
+    "worker-1",
+    "worker-2"
+  ],
+  "quorum": 2,
+  "receipt_digest": "2bef5778748c8544cd3a4a403e0c981ff612d9a3d674979aa7d2362e0cdece78",
+  "redaction": "request payload and raw model outputs are excluded; only digests and public metadata remain",
+  "request_digest": "72dec177a6a80d5e8b00a28c69cfc6f7df3ce5deb07409d85e9345ab397e14a9",
+  "request_id": "demo-001",
+  "schema": "tracemesh.receipt.v2",
+  "score": 0.91
+}
